@@ -1,6 +1,6 @@
 <template>
   <view class="list">
-    <view wx:for="{{listData}}" wx:key="*this">{{item}}</view>
+    <view wx:for="{{listData}}" wx:key="*this">{{ item }}</view>
   </view>
 </template>
 
@@ -14,9 +14,14 @@ createComponent({
 })
 </script>
 
-<style lang="stylus">
-  .list
-    background-color red
+<style lang="less">
+.list {
+  --at-apply: bg-red-500;
+  // @apply text-gray-1;
+  /**
+  ./components/list4cb8a88a/index.wxss(3:3): unexpected `@` at pos 44(env: Windows,mp,1.06.2505152; lib: 3.8.4)
+  */
+}
 </style>
 
 <script type="application/json">
