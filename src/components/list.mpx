@@ -1,6 +1,6 @@
 <template>
   <view class="list">
-    <view wx:for="{{listData}}" wx:key="*this">{{ item }}</view>
+    <view wx:for="{{listData}}" wx:key="*this" class="item">{{ item }}</view>
   </view>
 </template>
 
@@ -16,8 +16,20 @@ createComponent({
 
 <style lang="less">
 .list {
-  --at-apply: bg-red-500;
-  // @apply text-gray-1;
+  // --at-apply: bg-red-500;
+  @apply text-gray-1 bg-red-500;
+
+  // 这里只会生成最后一个css，比如leading-40px
+  .item {
+    @apply text-red-1 bg-white leading-40px;
+    // 如果使用--at-apply，末行会多生成一个分号，导致微信开发工具报错
+    // --at-apply: text-red-1 bg-white leading-40px;
+    /**
+    [ WXSS 文件编译错误]
+./components/list4cb8a88a/index.wxss(10:161): unexpected token `;`(env: Windows,mp,1.06.2505152; lib: 3.8.4)
+    */
+  }
+
   /**
   ./components/list4cb8a88a/index.wxss(3:3): unexpected `@` at pos 44(env: Windows,mp,1.06.2505152; lib: 3.8.4)
   */
